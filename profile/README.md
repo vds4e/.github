@@ -2,9 +2,9 @@
 
 # Virtual Device Simulator for Embedded (VDS4E)
 
-**Zero-SDK virtual device simulation for embedded Linux.**
+**Test embedded Linux applications on an x86_64 workstation.**
 
-Develop and test embedded Linux applications on standard x86_64 Linux workstations and CI against real `/dev/*` userspace ABIs without waiting for target hardware.
+Run your application against virtual peripherals using the same Linux interfaces it uses on the board.
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/vds4e/vds4e/blob/main/LICENSE)
 [![Website](https://img.shields.io/badge/web-vds4e.dev-green.svg)](https://vds4e.dev)
@@ -24,7 +24,7 @@ VDS4E lets embedded Linux teams compile their production application for x86_64 
 - **UART:** Kernel-assigned PTY `/dev/pts/N` (`termios`, `stty`)
 - **Ethernet:** TAP interface `vdsN` (`ip`, `ping`, `tcpdump`)
 
-No proprietary SDK, no simulator headers, and no mock drivers are required in application code. Deterministic virtual time, declarative register/state models, fault injection, and JUnit/JSON scenario export run locally and in headless CI.
+Headless scenarios let you advance virtual time, inject faults and export JUnit or JSON results. Live applications use the host clock and remain subject to scheduling jitter.
 
 ---
 
@@ -35,7 +35,7 @@ No proprietary SDK, no simulator headers, and no mock drivers are required in ap
 | **[vds4e/vds4e](https://github.com/vds4e/vds4e)** | Core Rust simulation runtime, deterministic virtual clock, host ABI adapters, Web UI, CLI, and 11 bundled device packages |
 | **[vds4e/devices](https://github.com/vds4e/devices)** | Community device model specifications (EEPROMs, NOR flash, sensors, GPIO/UART/Ethernet peripherals) |
 | **[vds4e/adapters](https://github.com/vds4e/adapters)** | Host Linux ABI adapter documentation and specifications (CUSE, `gpio-sim`, PTY, TAP) |
-| **[vds4e/registry](https://github.com/vds4e/registry)** | Device package catalog metadata (`catalog.json`) and future OCI distribution index |
+| **[vds4e/registry](https://github.com/vds4e/registry)** | Device package catalog metadata (`catalog.json`) |
 
 ---
 
@@ -46,7 +46,7 @@ Eleven ready-to-run device packages ship directly inside [`vds4e/vds4e`](https:/
 Install the latest Debian package on Ubuntu 22.04/24.04 or Debian 12 (`amd64`):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/vds4e/vds4e/main/scripts/install.sh | bash
+curl -fsSL https://vds4e.dev/install.sh | bash
 ```
 
 Or run a headless deterministic scenario from a source checkout:
@@ -57,7 +57,7 @@ vds-cli scenario run \
   --json-output result.json
 ```
 
-Public OCI registry distribution (GHCR) is planned; current workflows use local and bundled device packages.
+Use the bundled packages or a local directory. OCI publishing is experimental; no public package is available yet.
 
 ---
 
